@@ -25,12 +25,14 @@
     es:[
       {b:"Trayectoria",t:"Más de 20 años <span>de experiencia</span>",l:"Proeléctricos acompaña a talleres, técnicos y hogares de Popayán con herramienta eléctrica, repuestos y servicio autorizado.",nt:"Experiencia local",nd:"Más de dos décadas atendiendo a Popayán."},
       {b:"Servicio autorizado",t:"Tu garantía DEWALT <span>gestionada aquí mismo</span>",l:"Somos servicio autorizado: recibimos tu herramienta en Popayán y tramitamos la garantía sin que tengas que enviarla a otra ciudad.",nt:"Garantía DEWALT",nd:"Gestionamos tu caso directamente con la marca."},
+      {b:"Reparación particular",t:"Reparamos tu herramienta <span>fuera de garantía</span>",l:"Si tu herramienta ya no tiene garantía, también la revisamos y reparamos para clientes particulares. Cuéntanos la marca y el modelo.",nt:"Atención particular",nd:"Escríbenos por WhatsApp para confirmar repuestos y tiempos."},
       {b:"Soldadura y bobinados",t:"Inversores y <span>alambre esmaltado</span>",l:"Inversores soldadores, alambre de cobre esmaltado para rebobinado y todo para el taller eléctrico.",nt:"Para talleres",nd:"Te ayudamos a elegir el calibre y la potencia correctos."},
       {b:"Repuestos",t:"Repuestos <span>originales</span> a la mano",l:"Repuestos originales para tu herramienta DEWALT. Búscalos por referencia o escríbenos.",nt:"Búscalo por referencia",nd:"Usa el buscador de repuestos o escríbenos con la referencia."}
     ],
     en:[
       {b:"Our story",t:"Over 20 years <span>of experience</span>",l:"Proeléctricos has served workshops, technicians and households in Popayán with power tools, spare parts and authorized service.",nt:"Local experience",nd:"More than two decades serving Popayán."},
       {b:"Authorized service",t:"Your DEWALT warranty <span>handled right here</span>",l:"We are an authorized service center: we receive your tool in Popayán and process the warranty claim, no need to ship it to another city.",nt:"DEWALT warranty",nd:"We manage your case directly with the brand."},
+      {b:"Private repairs",t:"We repair your tool <span>out of warranty</span>",l:"If your tool is no longer under warranty, we also inspect and repair it for private customers. Tell us the brand and model.",nt:"Private customers",nd:"Message us on WhatsApp to confirm parts and timing."},
       {b:"Welding & windings",t:"Inverters & <span>enameled wire</span>",l:"Welding inverters, enameled copper wire for rewinding and everything for the electrical workshop.",nt:"For workshops",nd:"We help you pick the right gauge and power."},
       {b:"Spare parts",t:"<span>Genuine</span> parts at hand",l:"Genuine spare parts for your DEWALT tool. Search by part number or message us.",nt:"Search by part number",nd:"Use the parts finder or message us the reference."}
     ]

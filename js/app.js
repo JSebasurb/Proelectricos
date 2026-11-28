@@ -130,11 +130,11 @@ const USOS = [
 
 const I18N = {
   es:{
-    brand_sub:"Servicio autorizado · Garantía y repuestos",
+    brand_sub:"Servicio autorizado · Garantía, repuestos y reparación",
     nav_home:"Inicio",nav_cat:"Catálogo",nav_rep:"Repuestos",nav_war:"Garantías",nav_tools:"Calculadoras",nav_con:"Contacto",
-    hero_badge:"Servicio autorizado DEWALT · Garantía y repuestos",
+    hero_badge:"Servicio autorizado DEWALT · Garantía, repuestos y reparación",
     hero_title:"Potencia real y respaldo <span>en Popayán</span>",
-    hero_lead:"Herramienta eléctrica DEWALT, inversores soldadores, alambre de cobre esmaltado y repuestos originales. Somos servicio autorizado en garantía y repuestos, con asesoría directa sin intermediarios.",
+    hero_lead:"Herramienta eléctrica DEWALT, inversores soldadores, alambre de cobre esmaltado y repuestos originales. Somos servicio autorizado en garantía y repuestos, y también reparamos para clientes particulares, con asesoría directa sin intermediarios.",
     cta_wa:"Cotizar por WhatsApp",cta_cat:"Ver Catálogo",
     hero_box_t:"Respaldo Local Directo",
     hero_box_d:"Si tu herramienta DEWALT falla, no tienes que enviarla a otra ciudad. La recibimos y gestionamos aquí mismo.",
@@ -173,7 +173,7 @@ const I18N = {
     faq_t:"Preguntas frecuentes",
     faqs:[
       {q:"¿Cómo sé si mi herramienta DEWALT tiene garantía?",a:"Depende de la fecha de compra y las condiciones de fábrica. Tráela con la factura y la revisamos sin compromiso."},
-      {q:"¿También arreglan herramientas fuera de garantía o de otras marcas?",a:"Sí, ofrecemos mantenimiento y reparación. Escríbenos la marca y el modelo por WhatsApp para confirmar repuestos."},
+      {q:"¿También arreglan herramientas fuera de garantía o de otras marcas?",a:"Sí. Además de la garantía DEWALT, hacemos reparación y mantenimiento para clientes particulares fuera de garantía. Escríbenos la marca y el modelo por WhatsApp para confirmar repuestos y disponibilidad."},
       {q:"¿Cuál es el horario de atención?",a:"Lunes a viernes de 8:00 a. m. a 12:00 m. y de 2:00 a 5:30 p. m. Sábados de 8:00 a. m. a 1:00 p. m."}
     ],
     weld_t:"Calculadora: Inversor Soldador",weld_d:"Elige el diámetro del electrodo y el voltaje para saber el amperaje y el consumo estimado.",
@@ -192,11 +192,11 @@ const I18N = {
     legal:"Proeléctricos es centro de servicio autorizado DEWALT en Popayán. DEWALT y sus logotipos son marcas registradas de sus respectivos propietarios."
   },
   en:{
-    brand_sub:"Authorized service · Warranty & parts",
+    brand_sub:"Authorized service · Warranty, parts & repair",
     nav_home:"Home",nav_cat:"Catalog",nav_rep:"Parts",nav_war:"Warranty",nav_tools:"Calculators",nav_con:"Contact",
-    hero_badge:"DEWALT authorized service · Warranty & spare parts",
+    hero_badge:"DEWALT authorized service · Warranty, parts & repair",
     hero_title:"Real power & local support <span>in Popayán</span>",
-    hero_lead:"DEWALT power tools, welding inverters, enameled copper wire and genuine spare parts. We are an authorized service center for warranty and spare parts, with direct advice and no middlemen.",
+    hero_lead:"DEWALT power tools, welding inverters, enameled copper wire and genuine spare parts. We are an authorized service center for warranty and spare parts, and we also repair tools for private customers, with direct advice and no middlemen.",
     cta_wa:"Quote on WhatsApp",cta_cat:"Browse Catalog",
     hero_box_t:"Direct Local Support",
     hero_box_d:"If your DEWALT tool fails, no need to ship it out of town. We receive and handle it right here.",
@@ -235,7 +235,7 @@ const I18N = {
     faq_t:"Frequently Asked Questions",
     faqs:[
       {q:"How do I know if my DEWALT tool is under warranty?",a:"It depends on purchase date and factory terms. Bring it with the invoice and we'll check it."},
-      {q:"Do you repair out-of-warranty tools or other brands?",a:"Yes, we offer maintenance and repairs. Message us the brand and model on WhatsApp to confirm parts."},
+      {q:"Do you repair out-of-warranty tools or other brands?",a:"Yes. Besides DEWALT warranty service, we repair and service tools for private customers outside warranty. Message us the brand and model on WhatsApp to confirm parts and availability."},
       {q:"What are your business hours?",a:"Mon–Fri 8:00 AM–12:00 PM & 2:00–5:30 PM. Saturday 8:00 AM–1:00 PM."}
     ],
     weld_t:"Calculator: Welding Inverter",weld_d:"Pick electrode diameter and voltage to estimate amperage and input draw.",
