@@ -14,10 +14,13 @@ proelectricos-popayan/
 ├── css/
 │   ├── base.css            ← estilos base (tipografía, tarjetas, formularios, tablas…)
 │   ├── medallon.css        ← capa visual medallón (hero, hub radial, medallas)
-│   └── movil.css           ← menú hamburguesa, título corto, hero dinámico, sello +20 años
+│   ├── movil.css           ← menú hamburguesa, título corto, hero dinámico, sello +20 años
+│   └── admin.css           ← cuenta de usuario y panel interno
 ├── js/
 │   ├── app.js              ← CONFIG, catálogo, calculadoras, garantías, cotización, idioma
-│   └── menu-hero.js        ← menú hamburguesa y hero rotativo
+│   ├── menu-hero.js        ← menú hamburguesa y hero rotativo
+│   ├── data.js             ← CAPA DE DATOS: adaptadores local (demo) y API REST
+│   └── admin.js            ← registro/ingreso de usuarios + panel interno (#admin)
 └── assets/img/
     ├── logo-medallon.webp  ← logo recortado en círculo, fondo transparente
     ├── logo-original.webp  ← logo original sin recortar
@@ -35,6 +38,17 @@ Edita el bloque `CONFIG` al inicio de `js/app.js`:
 - `csvInventario` / `csvGarantias` (opcional): enlaces CSV publicados desde Google Sheets.
 
 El horario de atención está en `HORARIO` (mismo archivo) y alimenta el estado "Abierto ahora" y el mensaje del hero.
+
+## Registro de usuarios y panel interno (solo frontend)
+
+- **Registro / ingreso:** botón de usuario en la cabecera (en celular, dentro del menú hamburguesa). Pide nombre, correo, celular, tipo de cliente, contraseña y aceptación del tratamiento de datos (Ley 1581 de 2012).
+- **Panel interno oculto:** no aparece en ningún menú. Se abre con la dirección `#admin` (por ejemplo `https://tu-sitio/#admin`), tocando el símbolo `©` del pie de página, o con 5 toques rápidos al logo del pie. La primera vez pide crear una clave de administrador.
+- **Qué permite:** inventario (nuevo, editar, ocultar, restablecer, importar y exportar CSV), usuarios registrados (listar, exportar, eliminar), configuración de la base de datos, respaldo en JSON y un esquema SQL sugerido.
+- **Cómo se refleja en el sitio:** los precios, el stock y los productos nuevos o ocultos del panel se aplican al catálogo público.
+
+**Modo demo:** como todavía no hay base de datos, todo se guarda en el `localStorage` del navegador (solo en ese equipo). Las claves se guardan con sal + SHA-256, pero **eso no es seguridad real**: cualquiera con acceso al navegador puede leer o cambiar los datos. No uses el modo demo para datos reales de clientes.
+
+**Conectar la base de datos real:** todo el sitio habla con el objeto `DB` de `js/data.js`. Implementa en el adaptador `remote` (o agrega uno nuevo) los endpoints indicados y, desde el panel → *Base de datos*, elige "API REST" y escribe la URL. La autenticación, los permisos y la validación deben hacerse **en el servidor**; ocultar el enlace no protege nada. Opciones típicas: Supabase, Firebase, o una API propia con PostgreSQL (ver pestaña *Esquema*).
 
 ## SEO (importante: configura tu URL)
 

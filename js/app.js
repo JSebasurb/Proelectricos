@@ -687,7 +687,7 @@ function renderAll(){
 /* =========================================================================
    6. ROUTER & EVENTOS
    ========================================================================= */
-const VIEWS = ["inicio","catalogo","repuestos","garantias","herramientas","contacto"];
+const VIEWS = ["inicio","catalogo","repuestos","garantias","herramientas","contacto","admin"];
 function route(){
   const hash = (location.hash.slice(1) || "inicio").split("/")[0];
   const v = VIEWS.includes(hash) ? hash : "inicio";

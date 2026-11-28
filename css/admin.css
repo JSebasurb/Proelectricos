@@ -1,0 +1,42 @@
+/* Proeléctricos Popayán · cuenta de usuario y panel interno oculto */
+/* ===== ADMIN: cuenta de usuario y panel interno ===== */
+.user-btn{width:42px;height:42px;flex:none;display:grid;place-items:center;border-radius:50%;border:2px solid #444;background:transparent;color:#fff;cursor:pointer;padding:0;font:800 1.05rem var(--head)}
+.user-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.user-btn:hover,.user-btn:focus-visible{border-color:var(--y);color:var(--y)}
+.user-btn.on{background:var(--y);border-color:var(--y);color:var(--k)}
+@media(max-width:640px){.user-btn{display:none}}
+.drawer-acct{display:flex;align-items:center;gap:12px;min-height:50px;padding:6px 14px 6px 8px;border-radius:999px;border:1.5px solid #ffffff40;background:transparent;color:#fff;font:800 1.05rem var(--head);text-transform:uppercase;letter-spacing:.04em;cursor:pointer;text-align:left}
+.drawer-acct .di{width:36px;height:36px}
+.drawer-acct .di svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.ghost-link{color:inherit;text-decoration:none;cursor:default}
+
+.adm-form{display:grid;gap:12px}
+.adm-form .field select{min-height:44px}
+.adm-check{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;line-height:1.35}
+.adm-check input{margin-top:3px;width:18px;height:18px;flex:none}
+.adm-note{font-size:.85rem;color:var(--muted);margin:6px 0}
+.adm-note code{background:#0001;padding:1px 5px;border-radius:5px}
+.auth-hello{font-size:1.2rem;margin-bottom:6px}
+.auth-data{list-style:none;color:var(--muted);margin-bottom:12px}
+.auth-ok{color:#14803c;font-weight:700;margin-bottom:10px}
+#authBody .adm-tabs{margin-bottom:14px}
+
+.adm-gate{max-width:440px;margin:18px auto;display:grid;gap:12px}
+.adm-gate h2{font-size:1.7rem;text-transform:uppercase}
+.adm-head{display:flex;flex-wrap:wrap;align-items:center;gap:12px}
+.adm-head h2{margin-right:auto}
+.adm-mode{font:700 .8rem var(--mono);text-transform:uppercase;letter-spacing:.05em;border:1.5px solid var(--k);border-radius:999px;padding:4px 12px}
+.adm-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:6px 0 14px}
+.adm-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:8px}
+.adm-bar .search-input{flex:1 1 220px;min-width:0}
+.adm-table{min-width:640px}
+.adm-table th,.adm-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line);vertical-align:middle}
+.adm-table th{background:var(--k);color:var(--y);font:800 .85rem var(--head);text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.adm-act{white-space:nowrap;text-align:right}
+.adm-act .btn{margin-left:4px}
+.adm-badge{display:inline-block;font:700 .68rem var(--mono);text-transform:uppercase;letter-spacing:.04em;padding:2px 8px;border-radius:999px;background:#0001;color:#444}
+.adm-badge.ok{background:#14803c22;color:#14803c}
+.adm-badge.off{background:#b4231822;color:#b42318}
+.adm-sql{background:var(--k);color:#e8e8e8;padding:16px;border-radius:14px;overflow:auto;font:500 .8rem/1.5 var(--mono);white-space:pre}
+#prodForm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+#prodForm input:disabled,#prodForm select:disabled{background:#eee;color:#666}

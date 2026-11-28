@@ -105,6 +105,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/medallon.css">
 <link rel="stylesheet" href="css/movil.css">
+<link rel="stylesheet" href="css/admin.css">
 </head>
 <body>
 
@@ -137,6 +138,7 @@
         <span class="q-badge" id="qCount">0</span>
       </button>
       <button type="button" class="lang-btn" id="langToggle" aria-label="Cambiar idioma">EN</button>
+      <button type="button" class="user-btn" id="userBtn" aria-label="Mi cuenta"><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='3.6'/><path d='M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'/></svg></button>
       <button type="button" class="burger" id="burger" aria-label="Abrir menú" aria-expanded="false" aria-controls="drawer"><span></span><span></span><span></span></button>
     </div>
   </div>
@@ -165,6 +167,7 @@
     <a href="#contacto" data-v="contacto"><span class="di"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"/><circle cx="12" cy="10" r="2.4"/></svg></span><b data-i18n="nav_con">Contacto</b></a>
   </nav>
   <div class="drawer-foot">
+    <button type="button" class="drawer-acct" id="drawerAcct"><span class="di"><svg viewBox='0 0 24 24' aria-hidden='true'><circle cx='12' cy='8' r='3.6'/><path d='M4.5 20c.8-4 3.8-6 7.5-6s6.7 2 7.5 6'/></svg></span><span id="drawerAcctTxt">Ingresar / Crear cuenta</span></button>
     <a class="btn wa" id="drawerWa" href="#" target="_blank" rel="noopener"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg> WhatsApp</a>
     <button type="button" class="lang-btn" id="drawerLang"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg> ES / EN</button>
     <p class="drawer-addr">Calle 4 #21C-14, Popayán</p>
@@ -509,6 +512,9 @@
     </div>
   </section>
 </div>
+<div class="view" data-view="admin" hidden>
+  <section class="sec"><div class="wrap" id="adminRoot"></div></section>
+</div>
 </main>
 
 <!-- ===== FOOTER ===== -->
@@ -525,11 +531,34 @@
       <a href="#contacto" data-i18n="nav_con">Contacto</a>
     </div>
     <p class="foot-small" id="footMeta"></p>
+    <p class="foot-small"><a class="ghost-link" href="#admin" aria-label="Acceso interno">©</a> <span id="footYear"></span> Proeléctricos Popayán</p>
     <p class="foot-small" data-i18n="legal">Proeléctricos es centro de servicio autorizado DEWALT en Popayán. DEWALT y sus logotipos son marcas registradas de sus respectivos propietarios.</p>
   </div>
 </footer>
 
 <!-- ===== NAVEGACIÓN INFERIOR MÓVIL ===== -->
+<dialog id="authDlg" aria-labelledby="authTitle">
+  <div class="dlg-head"><h3 id="authTitle">Mi cuenta</h3><button type="button" class="x-btn" data-close aria-label="Cerrar"><svg class='bi' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6 6 18'/></svg></button></div>
+  <div id="authBody"></div>
+</dialog>
+<dialog id="prodDlg" aria-labelledby="prodTitle">
+  <div class="dlg-head"><h3 id="prodTitle">Producto</h3><button type="button" class="x-btn" data-close aria-label="Cerrar"><svg class='bi' viewBox='0 0 24 24' aria-hidden='true'><path d='M6 6l12 12M18 6 6 18'/></svg></button></div>
+  <form id="prodForm" class="adm-form">
+    <div class="field"><label for="p_sku">Referencia (SKU) *</label><input id="p_sku" name="sku" maxlength="40" required></div>
+    <div class="field"><label for="p_nom">Nombre (español) *</label><input id="p_nom" name="nombre"></div>
+    <div class="field"><label for="p_en">Nombre (inglés)</label><input id="p_en" name="nombre_en"></div>
+    <div class="field"><label for="p_cat">Categoría</label><select id="p_cat" name="categoria"></select></div>
+    <div class="field"><label for="p_marca">Marca</label><input id="p_marca" name="marca"></div>
+    <div class="field"><label for="p_spec">Especificación corta</label><input id="p_spec" name="spec" placeholder="20V MAX · Brushless · 1/2&quot;"></div>
+    <div class="two"><div class="field"><label for="p_precio">Precio (COP)</label><input id="p_precio" name="precio" inputmode="numeric"></div>
+    <div class="field"><label for="p_stock">Stock</label><input id="p_stock" name="stock" inputmode="numeric"></div></div>
+    <div class="field"><label for="p_url">Enlace del producto</label><input id="p_url" name="url" type="url" placeholder="https://"></div>
+    <label class="adm-check"><input type="checkbox" name="activo" checked> <span>Visible en el catálogo</span></label>
+    <p class="err-msg" id="prodErr" role="alert"></p><p class="adm-note" id="prodNote"></p>
+    <div class="cta-row"><button class="btn dark" type="submit">Guardar</button><button type="button" class="btn ghost" data-close>Cancelar</button></div>
+  </form>
+</dialog>
+
 <!-- ===== BOTÓN FLOTANTE WHATSAPP ===== -->
 <a class="wa-float" id="waFloat" href="#" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="bi" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" stroke="none" d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
 
@@ -563,5 +592,7 @@
 <script src="js/app.js"></script>
 
 <script src="js/menu-hero.js"></script>
+<script src="js/data.js"></script>
+<script src="js/admin.js"></script>
 </body>
 </html>
