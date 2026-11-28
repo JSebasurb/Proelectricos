@@ -4,7 +4,7 @@
 const DB = (() => {
   const P = "pe_db_";
   const rd = (k, d) => { try { const v = localStorage.getItem(P + k); return v == null ? d : JSON.parse(v); } catch (_) { return d; } };
-  const wr = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); } catch (_) {} };
+  const wr = (k, v) => { try { localStorage.setItem(P + k, JSON.stringify(v)); return true; } catch (_) { return false; } };
   const cfg = Object.assign({ adapter: "local", apiUrl: "", apiKey: "" }, rd("cfg", {}));
   const now = () => new Date().toISOString();
   const norm = s => String(s || "").trim().toLowerCase();
@@ -27,7 +27,7 @@ const DB = (() => {
     async saveProduct(p) {
       const l = rd("products", []), i = l.findIndex(x => x.sku === p.sku);
       p.actualizado = now(); if (i >= 0) l[i] = Object.assign({}, l[i], p); else l.push(p);
-      wr("products", l); return p;
+      if (!wr("products", l)) throw new Error("El navegador se quedó sin espacio. Usa fotos más pequeñas o conecta la base de datos."); return p;
     },
     async deleteProduct(sku) { wr("products", rd("products", []).filter(x => x.sku !== sku)); },
     async listUsers() { return rd("users", []).map(strip); },

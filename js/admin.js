@@ -11,14 +11,14 @@
     touched.forEach(k => delete INVENTARIO[k]); touched.clear();
     const m = new Map(recs.map(r => [String(r.sku).toUpperCase(), r]));
     PRODUCTOS.length = 0;
-    BASE.forEach(b => { const r = m.get(b.s); if (!(r && r.activo === false)) PRODUCTOS.push(b); });
+    BASE.forEach(b => { const r = m.get(b.s); if (r && r.foto) b.foto = r.foto; else delete b.foto; if (!(r && r.activo === false)) PRODUCTOS.push(b); });
     recs.forEach(r => {
       const sku = String(r.sku).toUpperCase();
       if (r.precio != null || r.stock != null) { INVENTARIO[sku] = { precio: r.precio == null ? null : r.precio, stock: r.stock == null ? null : r.stock }; touched.add(sku); }
       if (r.base || BASE.some(b => b.s === sku) || r.activo === false) return;
       const cat = CATEGORIAS.find(c => c.id === r.categoria), sp = r.spec || r.marca || "";
       PRODUCTOS.push({ s: sku, c: r.categoria || "repuestos", ico: cat ? cat.ico : "tools", es: r.nombre, en: r.nombre_en || r.nombre,
-        spec: { es: sp, en: sp }, type: r.categoria === "taladro-inal" ? "cordless" : "corded", u: r.url || CONFIG.dewalt });
+        spec: { es: sp, en: sp }, type: r.categoria === "taladro-inal" ? "cordless" : "corded", u: r.url || CONFIG.dewalt, foto: r.foto });
     });
     renderAll();
   }
@@ -44,6 +44,9 @@
     if (u) return `<p class="auth-hello">${a.hello}, <b>${esc(u.nombre)}</b></p>
       <ul class="auth-data"><li>${esc(u.email)}</li><li>${esc(u.telefono)}</li></ul>
       ${msg ? `<p class="auth-ok">${msg}</p>` : ""}
+      <p class="adm-note">${lang === "es" ? "Tus favoritos, tu lista de cotización y tus herramientas guardadas se guardan en tu cuenta." : "Your favorites, quote list and saved tools are kept in your account."}</p>
+      <div class="cta-row" style="margin-bottom:12px"><button type="button" class="btn ghost sm" id="goFav">${lang === "es" ? "Mis favoritos" : "My favorites"} (${state.fav.length})</button>
+      <button type="button" class="btn ghost sm" id="goQuote">${lang === "es" ? "Mi cotización" : "My quote"} (${Object.keys(state.quote).length})</button></div>
       <button type="button" class="btn dark" id="authOut">${a.out}</button>
       <p class="adm-note">${a.demo}</p>`;
     const tabs = `<div class="adm-tabs" role="tablist">${["login", "reg"].map(k => `<button type="button" class="chip" role="tab" aria-selected="${tab === k}" data-atab="${k}">${a[k]}</button>`).join("")}</div>`;
@@ -72,7 +75,9 @@
   $("authBody").addEventListener("click", e => {
     const t = e.target.closest("[data-atab]");
     if (t) { tab = t.dataset.atab; drawAuth(); }
-    if (e.target.closest("#authOut")) { Auth.set(null); msg = ""; updateAcct(); drawAuth(); }
+    if (e.target.closest("#authOut")) { Auth.set(null); clearPersonal(); prefill(true); msg = ""; updateAcct(); drawAuth(); }
+    if (e.target.closest("#goFav")) { $("authDlg").close(); state.cat = "fav"; location.hash = "#catalogo"; renderCatalog(); }
+    if (e.target.closest("#goQuote")) { $("authDlg").close(); renderQuoteModal(); $("quoteDlg").showModal(); }
   });
   $("authBody").addEventListener("submit", async e => {
     e.preventDefault();
@@ -87,7 +92,7 @@
         u = await DB.register({ nombre: f.nombre.value, email: f.email.value, telefono: f.telefono.value.replace(/\D/g, ""), tipo: f.tipo.value, password: f.password.value });
         msg = a.ok;
       }
-      Auth.set(u); updateAcct(); drawAuth();
+      Auth.set(u); udLoad(); prefill(); updateAcct(); drawAuth();
     } catch (x) { er.textContent = x.message === "exists" ? a.exists : x.message === "bad" ? a.bad : a.err; }
   });
 
@@ -133,7 +138,7 @@
       const r = m.get(b.s) || {}, inv = INVENTARIO[b.s] || {};
       return { sku: b.s, nombre: b.es, nombre_en: b.en, categoria: b.c, marca: "DEWALT", spec: b.spec ? b.spec.es : "", url: b.u,
         precio: r.precio != null ? r.precio : (inv.precio == null ? null : inv.precio), stock: r.stock != null ? r.stock : (inv.stock == null ? null : inv.stock),
-        activo: r.activo !== false, base: true, modificado: !!m.get(b.s) };
+        activo: r.activo !== false, base: true, modificado: !!m.get(b.s), foto: r.foto };
     });
     recs.filter(r => !BASE.some(b => b.s === String(r.sku).toUpperCase())).forEach(r => rows.push(Object.assign({ base: false, activo: true }, r)));
     ST.rows = rows;
@@ -169,7 +174,7 @@
     const custom = ST.rows.filter(r => !r.base).length, mod = ST.rows.filter(r => r.base && r.modificado).length;
     $("admCount").textContent = `${list.length} de ${ST.rows.length} productos · ${custom} propios · ${mod} base con cambios`;
     $("admRows").innerHTML = list.slice(0, 300).map(r => `<tr>
-      <td><b>${esc(r.sku)}</b>${r.base ? ' <span class="adm-badge">base</span>' : ""}</td><td>${esc(r.nombre)}</td>
+      <td><b>${esc(r.sku)}</b>${r.base ? ' <span class="adm-badge">base</span>' : ""}</td><td>${r.foto ? '<img class="adm-thumb" alt="" src="' + r.foto + '"> ' : ""}${esc(r.nombre)}</td>
       <td>${r.precio == null ? "—" : money(r.precio)}</td><td>${r.stock == null ? "—" : r.stock}</td>
       <td><span class="adm-badge ${r.activo ? "ok" : "off"}">${r.activo ? "Visible" : "Oculto"}</span></td>
       <td class="adm-act"><button type="button" class="btn sm ghost" data-act="edit" data-sku="${esc(r.sku)}">Editar</button>
@@ -183,7 +188,7 @@
     const r = row || { sku: "", nombre: "", nombre_en: "", categoria: "repuestos", marca: "DEWALT", spec: "", precio: null, stock: null, url: "", activo: true, base: false };
     f.sku.value = r.sku; f.nombre.value = r.nombre || ""; f.nombre_en.value = r.nombre_en || ""; sel.value = r.categoria || "repuestos";
     f.marca.value = r.marca || ""; f.spec.value = r.spec || ""; f.precio.value = r.precio == null ? "" : r.precio; f.stock.value = r.stock == null ? "" : r.stock;
-    f.url.value = r.url || ""; f.activo.checked = r.activo !== false;
+    f.url.value = r.url || ""; f.activo.checked = r.activo !== false; ST.foto = r.foto || null; drawFoto();
     ["sku", "nombre", "nombre_en", "categoria", "marca", "spec", "url"].forEach(k => { f[k].disabled = !!r.base || (k === "sku" && !!row); });
     $("prodTitle").textContent = row ? "Editar producto" : "Nuevo producto";
     $("prodNote").textContent = r.base ? "Producto del catálogo base: aquí solo puedes cambiar precio, stock y visibilidad." : "";
@@ -198,6 +203,7 @@
     const rec = isBase ? { sku, base: true, precio: num(f.precio.value), stock: num(f.stock.value), activo: f.activo.checked }
       : { sku, base: false, nombre: f.nombre.value.trim(), nombre_en: f.nombre_en.value.trim(), categoria: f.categoria.value, marca: f.marca.value.trim(),
           spec: f.spec.value.trim(), precio: num(f.precio.value), stock: num(f.stock.value), url: f.url.value.trim(), activo: f.activo.checked };
+    rec.foto = ST.foto || null;
     if (!isBase && !rec.nombre) return er.textContent = "Escribe el nombre.";
     try { await DB.saveProduct(rec); $("prodDlg").close(); await applyDB(); await loadRows(); drawInv(); }
     catch (x) { er.textContent = x.message || "No se pudo guardar."; }
@@ -220,6 +226,28 @@
     }
     e.target.value = ""; await applyDB(); await loadRows(); drawInv(); alert(n + " referencias procesadas.");
   }
+
+  /* ---- Foto del producto (se reduce y se guarda como imagen incrustada) ---- */
+  function drawFoto() { $("fotoPrev").style.backgroundImage = ST.foto ? "url(" + ST.foto + ")" : "none"; $("fotoDel").hidden = !ST.foto; }
+  function compress(file, max) {
+    return new Promise((res, rej) => {
+      const img = new Image(), url = URL.createObjectURL(file);
+      img.onload = () => {
+        const k = Math.min(1, max / Math.max(img.width, img.height)), c = document.createElement("canvas");
+        c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+        c.getContext("2d").drawImage(img, 0, 0, c.width, c.height); URL.revokeObjectURL(url);
+        let d = c.toDataURL("image/webp", 0.8); if (d.indexOf("data:image/webp") !== 0) d = c.toDataURL("image/jpeg", 0.8); res(d);
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); rej(new Error("No se pudo leer la imagen")); };
+      img.src = url;
+    });
+  }
+  $("p_foto").addEventListener("change", async e => {
+    const f = e.target.files && e.target.files[0]; if (!f) return;
+    try { ST.foto = await compress(f, 480); drawFoto(); } catch (x) { $("prodErr").textContent = x.message; }
+    e.target.value = "";
+  });
+  $("fotoDel").addEventListener("click", () => { ST.foto = null; drawFoto(); });
 
   /* ---- Usuarios ---- */
   async function tabUsr() {
@@ -334,8 +362,49 @@ create table garantias (
   const onAdmin = () => { if (location.hash.split("/")[0] === "#admin") renderAdmin(); };
   window.addEventListener("hashchange", onAdmin);
 
+  /* ============ 4. Datos personales ligados a la cuenta ============ */
+  const udKey = () => { const u = Auth.get(); return u ? "pe_ud_" + u.email : null; };
+  function udSave() {
+    const k = udKey(); if (!k) return;
+    try { localStorage.setItem(k, JSON.stringify({ quote: state.quote, fav: state.fav, garage: state.garage })); } catch (_) {}
+  }
+  function udLoad() {
+    const k = udKey(); if (!k) return;
+    try {
+      const d = JSON.parse(localStorage.getItem(k) || "null");
+      if (d) {
+        Object.keys(d.quote || {}).forEach(s => { state.quote[s] = Math.max(state.quote[s] || 0, d.quote[s]); });
+        state.fav = Array.from(new Set((d.fav || []).concat(state.fav)));
+        (d.garage || []).forEach(g => { if (!state.garage.some(x => x.s === g.s && x.m === g.m)) state.garage.push(g); });
+        state.garage = state.garage.slice(-6);
+      }
+      saveQuote(); saveFav(); saveGarage(); udSave(); renderAll();
+    } catch (_) {}
+  }
+  function clearPersonal() { state.quote = {}; state.fav = []; state.garage = []; saveQuote(); saveFav(); saveGarage(); if (state.cat === "fav") state.cat = "all"; renderAll(); }
+  function prefill(clear) {
+    const u = Auth.get();
+    ["repForm", "warForm", "conForm"].forEach(id => {
+      const f = $(id); if (!f) return; const n = f.elements.name, ph = f.elements.phone;
+      if (u) { if (n && !n.value) n.value = u.nombre; if (ph && !ph.value) ph.value = u.telefono; }
+      else if (clear) { if (n) n.value = ""; if (ph) ph.value = ""; }
+    });
+  }
+  const _sq = saveQuote, _sg = saveGarage, _sf = saveFav;
+  saveQuote = function () { _sq(); udSave(); };
+  saveGarage = function () { _sg(); udSave(); };
+  saveFav = function () { _sf(); udSave(); };
+  document.addEventListener("click", e => {
+    const b = e.target.closest("[data-fav]"); if (!b) return;
+    const s = b.dataset.fav, i = state.fav.indexOf(s);
+    if (i >= 0) state.fav.splice(i, 1); else state.fav.push(s);
+    saveFav(); if (state.cat === "fav" && !state.fav.length) state.cat = "all";
+    renderCatalog();
+  });
+
   const _render = renderAll;
   renderAll = function () { _render(); updateAcct(); };
-  updateAcct(); onAdmin(); applyDB();
+  if (Auth.get()) udLoad();
+  prefill(); updateAcct(); onAdmin(); applyDB();
   if (CONFIG.csvInventario) setTimeout(applyDB, 2500);
 })();

@@ -277,11 +277,13 @@ let state = {
   repTool: "taladro",
   repParts: {},
   weldIdx: 3,
-  garage: JSON.parse(localStorage.getItem("pe_garage") || "[]")
+  garage: JSON.parse(localStorage.getItem("pe_garage") || "[]"),
+  fav: JSON.parse(localStorage.getItem("pe_fav") || "[]")
 };
 
 function saveQuote(){ try{localStorage.setItem("pe_quote",JSON.stringify(state.quote))}catch(_){} }
 function saveGarage(){ try{localStorage.setItem("pe_garage",JSON.stringify(state.garage))}catch(_){} }
+function saveFav(){ try{localStorage.setItem("pe_fav",JSON.stringify(state.fav))}catch(_){} }
 
 function lev1(a,b){
   if(Math.abs(a.length-b.length)>1) return false;
@@ -483,7 +485,7 @@ function renderCatalog(){
   const t = T();
   $("searchInput").placeholder = t.search_ph;
   $("ideaChips").innerHTML = t.ideas.map(i=>`<button type="button" class="chip" data-idea="${esc(i)}">${esc(i)}</button>`).join("");
-  $("catFilters").innerHTML = [{id:"all",es:t.f_all,en:t.f_all},...CATEGORIAS].map(c=>
+  $("catFilters").innerHTML = [{id:"all",es:t.f_all,en:t.f_all},...(state.fav.length?[{id:"fav",es:"Favoritos ("+state.fav.length+")",en:"Favorites ("+state.fav.length+")"}]:[]),...CATEGORIAS].map(c=>
     `<button type="button" class="chip" role="tab" aria-selected="${state.cat===c.id}" data-cat="${c.id}">${c[lang]}</button>`
   ).join("");
 
@@ -492,7 +494,7 @@ function renderCatalog(){
     list = state.lensSkus.map(s => PRODUCTOS.find(p=>p.s===s)).filter(Boolean);
   } else {
     const ranked = state.q ? searchProducts(state.q) : PRODUCTOS;
-    list = ranked.filter(p => state.cat==="all" || p.c===state.cat);
+    list = ranked.filter(p => state.cat==="all" || p.c===state.cat || (state.cat==="fav" && state.fav.includes(p.s)));
   }
 
   $("clearLensBtn").hidden = !(state.lensSkus && state.lensSkus.length);
@@ -527,7 +529,7 @@ function renderCatalog(){
     const inC = state.cmp.includes(p.s);
     return `<article class="prod-card">
       ${(state.q || state.lensSkus) && idx===0 ? `<span class="best-tag">${state.lensSkus?"<svg class='bi' viewBox='0 0 24 24' aria-hidden='true'><path d='M4 8h3l1.5-2.5h7L17 8h3v11H4z'/><circle cx='12' cy='13' r='3.5'/></svg>Match":"Top"}</span>`:""}
-      <div class="prod-pic">${ICONS[p.ico]||ICONS.drill}</div>
+      <div class="prod-pic">${p.foto ? `<img src="${p.foto}" alt="" loading="lazy">` : (ICONS[p.ico]||ICONS.drill)}</div>
       <span class="sku">${p.s}</span>
       <h3>${p[lang]}</h3>
       <p class="spec-line">${p.spec[lang]}</p>
@@ -538,6 +540,7 @@ function renderCatalog(){
       <div class="prod-acts">
         <button type="button" class="btn sm" data-add="${p.s}">${inQ ? t.added : "+ "+t.add_q}</button>
         <button type="button" class="icon-btn ${inC?"on":""}" data-cmp="${p.s}" title="${t.cmp_title}"><svg class='bi' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 4v16M7 20h10M5 8h14'/><path d='M5 8l-2.5 6a3 3 0 0 0 5 0zM19 8l-2.5 6a3 3 0 0 0 5 0z'/></svg></button>
+        <button type="button" class="icon-btn fav ${state.fav.includes(p.s)?"on":""}" data-fav="${p.s}" aria-pressed="${state.fav.includes(p.s)}" title="${lang==="es"?"Favorito":"Favorite"}"><svg class='bi' viewBox='0 0 24 24' aria-hidden='true'><path d='M12 20s-7.5-4.6-7.5-10A4.3 4.3 0 0 1 12 7.6 4.3 4.3 0 0 1 19.5 10c0 5.4-7.5 10-7.5 10z'/></svg></button>
         <a class="icon-btn" href="${p.u}" target="_blank" rel="noopener" title="DEWALT">↗</a>
       </div>
     </article>`;

@@ -40,3 +40,12 @@
 .adm-sql{background:var(--k);color:#e8e8e8;padding:16px;border-radius:14px;overflow:auto;font:500 .8rem/1.5 var(--mono);white-space:pre}
 #prodForm .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 #prodForm input:disabled,#prodForm select:disabled{background:#eee;color:#666}
+
+.prod-acts{grid-template-columns:1fr auto auto auto}
+.icon-btn.fav .bi{fill:none}
+.icon-btn.fav.on .bi{fill:currentColor}
+.prod-pic img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
+.adm-thumb{width:32px;height:32px;border-radius:50%;object-fit:cover;vertical-align:middle;margin-right:6px;box-shadow:0 0 0 2px var(--y)}
+.foto-row{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.foto-row input[type=file]{flex:1 1 160px;min-width:0;font-size:.85rem}
+.foto-prev{width:72px;height:72px;flex:none;margin:5px;border-radius:50%;background:#e8e8e8 center/cover no-repeat;box-shadow:0 0 0 3px #fff,0 0 0 5px var(--y)}

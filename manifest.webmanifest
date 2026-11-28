@@ -1,0 +1,46 @@
+{
+  "name": "Proeléctricos Popayán",
+  "short_name": "Proeléctricos",
+  "description": "Servicio autorizado DEWALT en garantía y repuestos. Popayán, Cauca.",
+  "lang": "es-CO",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0B0B0C",
+  "theme_color": "#0B0B0C",
+  "icons": [
+    {
+      "src": "assets/img/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/img/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Catálogo",
+      "url": "./#catalogo"
+    },
+    {
+      "name": "Garantías",
+      "url": "./#garantias"
+    },
+    {
+      "name": "Contacto",
+      "url": "./#contacto"
+    }
+  ]
+}
